@@ -52,6 +52,9 @@ This repository contains the complete code for **STANDARD-Gate**, a deep learnin
 - Performs stratified 10-fold cross-validation on Human+Mouse data
 - Evaluates models on held-out Rat test set
 - Grid search over 3 learning rates (0.01, 0.001, 0.0001) and 3 batch sizes (32, 64, 128)
+
+> **Note**: This script is run **9 times** (one per hyperparameter configuration). First for LR=0.01, BS=32; then LR=0.01, BS=64; and so on. Each run produces a separate results folder.
+
 - Total: 54 configurations × 10 folds = 540 training runs
 - Saves training histories, predictions, and evaluation metrics
 
@@ -61,7 +64,9 @@ This repository contains the complete code for **STANDARD-Gate**, a deep learnin
 - `AdaptiveVariationalDropout`: Adaptive version with learnable noise
 - `DynamicSparsityRegularizer`: Progressive sparsity enforcement
 
-**Output**: `D:/Homo/Results/Article1_SkipConnection_ExternalSpecies_Results_*/`
+**Output**: `D:/Homo/Results/Article1_SkipConnection_ExternalSpecies_Results_*/` (9 folders)
+
+**Note**: Results from all 9 runs are combined using `03_consolidate_results.py`.
 ### 03_consolidate_results.py
 
 **Purpose**: Consolidates fold-level CV results from all 9 hyperparameter configurations into single DataFrames.
